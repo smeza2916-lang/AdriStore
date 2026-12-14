@@ -3,132 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADRISTORE | Ropa de Mujer</title>
+<title>ADRISTORE | Huatabampo</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{background:#fff5f8}
-  header{background:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
-  header h1{font-size:24px;letter-spacing:1px;color:#ff4d8d}
-  header h1 span{color:#111}
-  #carrito-btn{background:#ff4d8d;color:#fff;border:none;padding:10px 16px;border-radius:20px;cursor:pointer;font-weight:bold}
-  .banner{background:linear-gradient(135deg,#ff8fb3,#ffb3c6);color:#fff;text-align:center;padding:45px 20px;border-radius:0 0 25px 25px}
-  .banner h2{font-size:30px}
-  .banner p{margin:10px 0;opacity:0.9}
-  .banner button{background:#fff;color:#ff4d8d;border:none;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer}
-  .filtros{display:flex;gap:10px;overflow-x:auto;padding:15px 20px}
-  .filtros button{border:1px solid #ffd1dc;background:#fff;padding:8px 18px;border-radius:20px;cursor:pointer;white-space:nowrap;color:#555}
-  .filtros button.activo{background:#ff4d8d;color:#fff;border-color:#ff4d8d}
-  .productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px;padding:0 20px 30px}
-  .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 12px rgba(255,77,141,0.12)}
-  .card img{width:100%;height:220px;object-fit:cover}
+  body{background:#fbf7ff;color:#222}
+  header{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(147,51,234,.12)}
+  header h1{font-size:23px;color:#7c3aed;letter-spacing:.5px}
+  header h1 span{color:#ec4899}
+  #carrito-btn{background:#7c3aed;color:#fff;border:none;padding:10px 16px;border-radius:999px;font-weight:bold;cursor:pointer}
+  .hero{background:linear-gradient(135deg,#7c3aed,#a855f7 55%,#ec4899);color:#fff;text-align:center;padding:38px 20px 30px;border-radius:0 0 28px 28px}
+  .hero small{background:rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:12px;letter-spacing:1px}
+  .hero h2{font-size:32px;margin:14px 0 6px;line-height:1.1}
+  .hero p{opacity:.95;font-size:14px}
+  .hero button{margin-top:16px;background:#fff;color:#7c3aed;border:none;padding:12px 22px;border-radius:999px;font-weight:bold;cursor:pointer}
+  .search{margin:-18px 20px 0;background:#fff;padding:10px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.1);display:flex;gap:8px;position:relative;z-index:5}
+  .search input{flex:1;border:none;outline:none;padding:8px 10px;font-size:14px}
+  .search button{background:#7c3aed;color:#fff;border:none;padding:8px 14px;border-radius:999px;cursor:pointer}
+  .sec{padding:22px 20px 5px}
+  .sec h3{font-size:19px}
+  .sec p{font-size:13px;color:#888}
+  .filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 20px}
+  .filtros button{border:1px solid #e9d5ff;background:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;color:#7c3aed}
+  .filtros button.activo{background:#7c3aed;color:#fff}
+  .productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:5px 20px 10px}
+  .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(124,58,237,.08);position:relative}
+  .badge{position:absolute;top:10px;left:10px;background:#facc15;color:#111;font-size:11px;font-weight:bold;padding:5px 10px;border-radius:999px}
+  .badge.nuevo{background:#ec4899;color:#fff}
+  .card img{width:100%;height:210px;object-fit:cover}
   .card-info{padding:12px}
-  .card-info h3{font-size:15px}
-  .card-info p{font-size:13px;color:#999;margin:4px 0}
-  .precio{font-weight:bold;font-size:17px;margin:5px 0;color:#ff4d8d}
-  .precio s{color:#bbb;font-size:13px;font-weight:normal}
-  .add{width:100%;background:#111;color:#fff;border:none;padding:10px;border-radius:12px;cursor:pointer;margin-top:5px}
-  .add:hover{background:#ff4d8d}
-  #carrito-panel{position:fixed;right:0;top:0;width:320px;max-width:90%;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,0.2);padding:20px;transform:translateX(100%);transition:0.3s;z-index:20;overflow-y:auto}
+  .card-info h4{font-size:14px;line-height:1.3}
+  .card-info span{font-size:12px;color:#999}
+  .precio{color:#7c3aed;font-weight:bold;margin:6px 0}
+  .precio s{color:#bbb;font-weight:normal;font-size:12px}
+  .tallas{display:flex;gap:6px;margin:6px 0}
+  .tallas button{border:1px solid #ddd;background:#fff;padding:5px 9px;border-radius:8px;font-size:12px;cursor:pointer}
+  .tallas button.sel{background:#7c3aed;color:#fff;border-color:#7c3aed}
+  .add{width:100%;background:#111;color:#fff;border:none;padding:10px;border-radius:12px;cursor:pointer}
+  .add:hover{background:#7c3aed}
+  .reseñas{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 20px 20px}
+  .res{background:#fff;padding:14px;border-radius:16px;border:1px solid #f3e8ff;font-size:13px}
+  .res b{color:#7c3aed}
+  footer{background:#1a0b2e;color:#fff;text-align:center;padding:25px 20px;border-radius:25px 25px 0 0}
+  footer a{color:#fff;background:#ec4899;padding:10px 18px;border-radius:999px;display:inline-block;margin:10px 5px;text-decoration:none;font-weight:bold;font-size:14px}
+  #carrito-panel{position:fixed;right:0;top:0;width:330px;max-width:92%;height:100%;background:#fff;padding:20px;transform:translateX(105%);transition:.3s;z-index:30;overflow-y:auto;box-shadow:-5px 0 20px rgba(0,0,0,.2)}
   #carrito-panel.abierto{transform:translateX(0)}
-  .item-carrito{display:flex;gap:10px;margin:15px 0;border-bottom:1px solid #eee;padding-bottom:10px}
-  .item-carrito img{width:60px;height:60px;object-fit:cover;border-radius:10px}
-  .total{font-weight:bold;font-size:20px;margin:15px 0}
-  .comprar{width:100%;background:#25D366;color:#fff;border:none;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
-  .cerrar{background:none;border:none;font-size:22px;cursor:pointer;float:right}
-  .info{background:#fff;margin:0 20px 20px;padding:15px;border-radius:15px;text-align:center;font-size:13px;color:#666}
-  @media(max-width:500px){.banner h2{font-size:24px}}
+  .item-carrito{display:flex;gap:10px;margin:14px 0;border-bottom:1px solid #eee;padding-bottom:10px}
+  .item-carrito img{width:55px;height:55px;object-fit:cover;border-radius:10px}
+  .comprar{width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:bold;cursor:pointer}
+  @media(max-width:500px){.reseñas{grid-template-columns:1fr}.hero h2{font-size:26px}}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>ADRI<span>STORE</span> 💖</h1>
-  <button id="carrito-btn" onclick="abrirCarrito()">🛒 Carrito (<span id="contador">0</span>)</button>
+  <h1>ADRI<span>STORE</span> 💜</h1>
+  <button id="carrito-btn" onclick="abrirCarrito()">🛒 (<span id="contador">0</span>)</button>
 </header>
 
-<div class="banner">
-  <h2>✨ NUEVA COLECCIÓN ✨</h2>
-  <p>Ropa de mujer • Hermosillo • Envíos a todo Sonora</p>
-  <button onclick="filtrar('todo')">Ver Todo</button>
+<div class="hero">
+  <small>✦ HUATABAMPO • SONORA ✦</small>
+  <h2>Ropa que te hace<br>sentir bonita 💜</h2>
+  <p>Vestidos, tops, conjuntos y más • Entrega a domicilio</p>
+  <button onclick="document.getElementById('lista-productos').scrollIntoView({behavior:'smooth'})">Ver Colección ↓</button>
+</div>
+
+<div class="search">
+  <input id="buscador" placeholder="Buscar: vestido, top rosa..." oninput="buscar()">
+  <button onclick="buscar()">🔍</button>
+</div>
+
+<div class="sec">
+  <h3>Categorías</h3>
+  <p>Elige lo que buscas</p>
 </div>
 
 <div class="filtros">
   <button class="activo" onclick="filtrar('todo',this)">Todo</button>
   <button onclick="filtrar('vestidos',this)">Vestidos</button>
-  <button onclick="filtrar('tops',this)">Tops / Blusas</button>
+  <button onclick="filtrar('tops',this)">Tops</button>
   <button onclick="filtrar('pantalones',this)">Pantalones / Faldas</button>
   <button onclick="filtrar('conjuntos',this)">Conjuntos</button>
 </div>
 
 <div class="productos" id="lista-productos"></div>
 
-<div class="info">
-  📍 Hermosillo, Sonora<br>
-  📦 Entregas a domicilio • 💳 Transferencia / Efectivo<br>
-  📲 Pedidos por WhatsApp 647 117 2131
+<div class="sec">
+  <h3>💬 Lo que dicen en Huatabampo</h3>
+  <p>Clientas reales de ADRISTORE</p>
 </div>
 
+<div class="reseñas">
+  <div class="res">⭐⭐⭐⭐⭐<br><b>Lupita M.</b><br>"Me llegó super rápido y la ropa está hermosa, tal cual la foto 💜"</div>
+  <div class="res">⭐⭐⭐⭐⭐<br><b>Karen R.</b><br>"Ya es mi tienda favorita en Huatabampo, todo de buena calidad."</div>
+</div>
+
+<footer>
+  <h2>ADRISTORE 💜</h2>
+  <p style="font-size:13px;opacity:.8;margin-top:6px">Huatabampo, Sonora • Pedidos por WhatsApp<br>Transferencia / Efectivo • Entrega a domicilio</p>
+  <a href="https://wa.me/526471172131" target="_blank">💬 WhatsApp</a>
+  <a href="https://instagram.com/adristore" target="_blank" style="background:#7c3aed">📸 Instagram</a>
+  <p style="font-size:11px;opacity:.6;margin-top:10px">© 2026 ADRISTORE - Hecho con amor en Huatabampo</p>
+</footer>
+
 <div id="carrito-panel">
-  <button class="cerrar" onclick="cerrarCarrito()">✕</button>
-  <h2>Tu Carrito 💖</h2>
+  <button onclick="cerrarCarrito()" style="float:right;border:none;background:none;font-size:20px;cursor:pointer">✕</button>
+  <h2>Tu Carrito 💜</h2>
   <div id="items-carrito"><p style="margin-top:20px;color:#888">Aún no tienes nada 🛍️</p></div>
-  <div class="total">Total: $<span id="total">0</span> MXN</div>
+  <div style="font-weight:bold;font-size:19px;margin:14px 0">Total: $<span id="total">0</span> MXN</div>
   <button class="comprar" onclick="comprar()">Comprar por WhatsApp</button>
+  <p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Te contestamos en menos de 10 min 💬</p>
 </div>
 
 <script>
 const productos = [
-  {id:1, nombre:"Vestido Floral Verano", cat:"vestidos", precio:349, antes:549, img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400"},
-  {id:2, nombre:"Vestido Negro Elegante", cat:"vestidos", precio:399, antes:599, img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=400"},
-  {id:3, nombre:"Top Crop Rosa", cat:"tops", precio:199, antes:299, img:"https://images.unsplash.com/photo-1583496661160-fb5886a13d44?w=400"},
-  {id:4, nombre:"Blusa Blanca Aesthetic", cat:"tops", precio:229, antes:329, img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=400"},
-  {id:5, nombre:"Jeans Mom Fit Mujer", cat:"pantalones", precio:449, antes:699, img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400"},
-  {id:6, nombre:"Falda Plisada Beige", cat:"pantalones", precio:299, antes:449, img:"https://images.unsplash.com/photo-1583496661160-fb5886a13d44?w=400"},
-  {id:7, nombre:"Conjunto Deportivo Rosa", cat:"conjuntos", precio:499, antes:799, img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400"},
-  {id:8, nombre:"Conjunto Casual Lila", cat:"conjuntos", precio:459, antes:699, img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400"},
+  {id:1, nombre:"Vestido Floral Verano", cat:"vestidos", precio:349, antes:549, img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400", tag:"MÁS VENDIDO 👑", clase:""},
+  {id:2, nombre:"Vestido Negro Elegante", cat:"vestidos", precio:399, antes:599, img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=400", tag:"NUEVO", clase:"nuevo"},
+  {id:3, nombre:"Top Crop Rosa", cat:"tops", precio:199, antes:299, img:"https://images.unsplash.com/photo-1583496661160-fb5886a13d44?w=400", tag:"MÁS VENDIDO 👑", clase:""},
+  {id:4, nombre:"Blusa Blanca Aesthetic", cat:"tops", precio:229, antes:329, img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=400", tag:"", clase:""},
+  {id:5, nombre:"Jeans Mom Fit Mujer", cat:"pantalones", precio:449, antes:699, img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400", tag:"", clase:""},
+  {id:6, nombre:"Falda Plisada Beige", cat:"pantalones", precio:299, antes:449, img:"https://images.unsplash.com/photo-1583496661160-fb5886a13d44?w=400", tag:"NUEVO", clase:"nuevo"},
+  {id:7, nombre:"Conjunto Deportivo Rosa", cat:"conjuntos", precio:499, antes:799, img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400", tag:"MÁS VENDIDO 👑", clase:""},
+  {id:8, nombre:"Conjunto Casual Lila", cat:"conjuntos", precio:459, antes:699, img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400", tag:"", clase:""},
 ];
-
 let carrito = [];
 let filtroActual = 'todo';
+let textoBusqueda = '';
+let tallaSel = {};
 
 function mostrar(){
   const cont = document.getElementById('lista-productos');
   cont.innerHTML = '';
-  productos.filter(p => filtroActual==='todo' || p.cat===filtroActual).forEach(p=>{
+  let lista = productos.filter(p => filtroActual==='todo' || p.cat===filtroActual);
+  if(textoBusqueda) lista = lista.filter(p => p.nombre.toLowerCase().includes(textoBusqueda));
+  if(lista.length===0){ cont.innerHTML = '<p style="padding:20px;color:#888">No encontramos nada con esa búsqueda 😢</p>'; return; }
+  lista.forEach(p=>{
     cont.innerHTML += `
     <div class="card">
+      ${p.tag ? `<div class="badge ${p.clase}">${p.tag}</div>` : ''}
       <img src="${p.img}">
       <div class="card-info">
-        <h3>${p.nombre}</h3>
-        <p>${p.cat} • Tallas XS - L</p>
+        <h4>${p.nombre}</h4>
+        <span>${p.cat} • Huatabampo</span>
         <div class="precio">$${p.precio} <s>$${p.antes}</s></div>
+        <div class="tallas">
+          ${['XS','S','M','L'].map(t=>`<button onclick="elegirTalla(${p.id},'${t}',this)">${t}</button>`).join('')}
+        </div>
         <button class="add" onclick="agregar(${p.id})">Agregar al Carrito</button>
       </div>
     </div>`;
   });
 }
-function filtrar(cat, btn){
-  filtroActual = cat;
+function elegirTalla(id,t,btn){
+  tallaSel[id]=t;
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function filtrar(cat,btn){
+  filtroActual=cat;
   document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('activo'));
   if(btn) btn.classList.add('activo');
   mostrar();
 }
+function buscar(){
+  textoBusqueda = document.getElementById('buscador').value.toLowerCase();
+  mostrar();
+}
 function agregar(id){
   const prod = productos.find(p=>p.id===id);
-  carrito.push(prod);
+  const talla = tallaSel[id] || 'M';
+  carrito.push({...prod, talla});
   actualizarCarrito();
-  alert(prod.nombre + " agregado 💖");
+  alert(prod.nombre + " Talla " + talla + " agregado 💜");
 }
 function actualizarCarrito(){
   document.getElementById('contador').innerText = carrito.length;
   const div = document.getElementById('items-carrito');
   let total = 0;
-  if(carrito.length===0){ div.innerHTML = '<p style="margin-top:20px;color:#888">Aún no tienes nada 🛍️</p>'; }
+  if(carrito.length===0){ div.innerHTML='<p style="margin-top:20px;color:#888">Aún no tienes nada 🛍️</p>'; }
   else{
     div.innerHTML = carrito.map((p,i)=>{ total+=p.precio; return `
-      <div class="item-carrito">
-        <img src="${p.img}"><div><b>${p.nombre}</b><br>$${p.precio}<br><a href="#" onclick="eliminar(${i});return false;" style="color:red;font-size:12px">Eliminar</a></div>
-      </div>`}).join('');
+      <div class="item-carrito"><img src="${p.img}"><div><b>${p.nombre}</b><br>Talla: ${p.talla} • $${p.precio}<br><a href="#" onclick="eliminar(${i});return false;" style="color:red;font-size:12px">Eliminar</a></div></div>`}).join('');
   }
   document.getElementById('total').innerText = total;
 }
@@ -138,11 +192,11 @@ function cerrarCarrito(){ document.getElementById('carrito-panel').classList.rem
 function comprar(){
   if(carrito.length===0){ alert("Tu carrito está vacío"); return; }
   let msg = "Hola ADRISTORE! Quiero comprar:%0A";
-  carrito.forEach(p=> msg += `- ${p.nombre} $${p.precio}%0A`);
+  carrito.forEach(p=> msg += `- ${p.nombre} Talla ${p.talla} $${p.precio}%0A`);
   msg += `Total: $${document.getElementById('total').innerText}`;
   window.open("https://wa.me/526471172131?text="+msg, "_blank");
 }
 mostrar();
 </script>
 </body>
-</html>
+ </html> 
